@@ -1,67 +1,87 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Phone } from 'lucide-react';
+import {
+  ArrowRight,
+  BadgeCheck,
+  Clock,
+  FileText,
+  Landmark,
+  Lock,
+  MessageCircle,
+  Phone,
+  Scale,
+  ShieldCheck,
+} from 'lucide-react';
 import { Button } from '@/components/common/Button';
 import { Container } from '@/components/common/Container';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { company } from '@/data/company';
 import { goldRatesData } from '@/data/goldRates';
 import { formatInr } from '@/utils/currency';
+import type { LucideIcon } from 'lucide-react';
 
-interface SwatchItem {
-  name: string;
-  hex: string;
-  className: string;
-  textClassName: string;
+interface TrustPillar {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  tone: 'maroon' | 'gold';
 }
 
-const brandSwatches: SwatchItem[] = [
+const trustPillars: TrustPillar[] = [
   {
-    name: 'Primary Maroon',
-    hex: '#650805',
-    className: 'bg-maroon',
-    textClassName: 'text-ivory',
+    title: 'Scientific Purity Testing',
+    description:
+      'Non-destructive karat verification performed openly right in front of you before valuation.',
+    icon: BadgeCheck,
+    tone: 'maroon',
   },
   {
-    name: 'Deep Maroon',
-    hex: '#380403',
-    className: 'bg-maroon-deep',
-    textClassName: 'text-ivory',
+    title: 'Accurate Weighing',
+    description:
+      'Calibrated precision weighing so every single milligram of your gold is accounted for fairly.',
+    icon: Scale,
+    tone: 'gold',
   },
   {
-    name: 'Light Maroon',
-    hex: '#850D09',
-    className: 'bg-maroon-light',
-    textClassName: 'text-ivory',
+    title: 'Zero Hidden Deductions',
+    description:
+      'Clear per-gram breakdown shared upfront before you decide to proceed with the sale.',
+    icon: FileText,
+    tone: 'maroon',
   },
   {
-    name: 'Metallic Gold',
-    hex: '#D4AF37',
-    className: 'bg-gold',
-    textClassName: 'text-maroon-deep',
+    title: 'Fast 15-Minute Process',
+    description:
+      'Streamlined evaluation designed to respect your time with minimal waiting and clear steps.',
+    icon: Clock,
+    tone: 'gold',
   },
   {
-    name: 'Champagne Gold',
-    hex: '#FFD875',
-    className: 'bg-gold-champagne',
-    textClassName: 'text-maroon-deep',
+    title: 'Instant Payout Options',
+    description:
+      'Prompt settlement via direct bank transfer or cash payout once you approve the final quote.',
+    icon: Landmark,
+    tone: 'gold',
   },
   {
-    name: 'Dark Gold',
-    hex: '#986A24',
-    className: 'bg-gold-dark',
-    textClassName: 'text-ivory',
+    title: 'Safe & Confidential',
+    description:
+      'Discreet, professional handling of your gold and personal details in a secure environment.',
+    icon: Lock,
+    tone: 'maroon',
   },
   {
-    name: 'Ivory Background',
-    hex: '#FFF9EF',
-    className: 'bg-ivory border border-border-warm',
-    textClassName: 'text-ink',
+    title: 'Trusted Brand Standards',
+    description:
+      'Built on fairness, honest communication, and respectful service for every customer visit.',
+    icon: ShieldCheck,
+    tone: 'gold',
   },
   {
-    name: 'White Surface',
-    hex: '#FFFFFF',
-    className: 'bg-surface border border-border-warm',
-    textClassName: 'text-ink',
+    title: 'Direct Support Anytime',
+    description:
+      'Speak directly with our team over phone or WhatsApp for rate enquiries before you visit.',
+    icon: MessageCircle,
+    tone: 'maroon',
   },
 ];
 
@@ -170,31 +190,46 @@ export function Home() {
         </div>
       </section>
 
-      {/* Brand palette preview */}
-      <section className="py-14 sm:py-16">
-        <Container size="default">
+      {/* Why Choose SIGMA */}
+      <section className="bg-ivory py-20 sm:py-28">
+        <Container size="wide">
           <SectionHeading
-            subtitle="Design Tokens"
-            title="Royal Maroon, Metallic Gold & Ivory Palette"
-            description="Configured via CSS custom properties and Tailwind CSS v4 @theme tokens in src/index.css."
+            subtitle="Why Choose SIGMA"
+            title="Transparent Gold Buying, Built on Trust"
+            description="Every step is designed to give you clarity, accuracy, and peace of mind when turning your gold into instant value."
+            align="center"
           />
 
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {brandSwatches.map((swatch) => (
-              <div
-                key={swatch.name}
-                className="overflow-hidden rounded-[var(--radius-lg)] bg-surface shadow-[var(--shadow-soft)]"
-              >
-                <div className={`flex h-24 items-end p-3 ${swatch.className}`}>
-                  <span className={`font-mono text-xs font-medium ${swatch.textClassName}`}>
-                    {swatch.hex}
-                  </span>
-                </div>
-                <div className="px-3 py-2.5">
-                  <p className="text-sm font-medium text-ink">{swatch.name}</p>
-                </div>
-              </div>
-            ))}
+          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {trustPillars.map((item) => {
+              const Icon = item.icon;
+              const isMaroon = item.tone === 'maroon';
+
+              return (
+                <article
+                  key={item.title}
+                  className="group flex flex-col gap-5 rounded-[var(--radius-lg)] border border-border-warm bg-surface p-7 shadow-[var(--shadow-soft)] transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-[var(--shadow-card)] sm:p-8"
+                >
+                  <div
+                    className={[
+                      'flex h-12 w-12 items-center justify-center rounded-xl transition-colors',
+                      isMaroon
+                        ? 'bg-maroon text-gold-champagne'
+                        : 'bg-gold-champagne/35 text-maroon-deep ring-1 ring-gold/50',
+                    ].join(' ')}
+                  >
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </div>
+
+                  <div className="flex flex-col gap-2.5">
+                    <h3 className="font-heading text-lg font-semibold leading-snug text-maroon-deep">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-ink-muted">{item.description}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </Container>
       </section>

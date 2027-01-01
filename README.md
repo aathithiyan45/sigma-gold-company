@@ -1,4 +1,4 @@
-# SIGMA — Cash for Gold (Frontend)
+# SIGMA — Cash for Gold 
 
 Phase 1 frontend foundation for **SIGMA — Cash for Gold**, a gold-buying startup in India. Built as a responsive, frontend-only single-page application using React, Vite, TypeScript, and Tailwind CSS v4.
 
